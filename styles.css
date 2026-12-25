@@ -1023,6 +1023,11 @@ button { cursor: pointer; }
   object-fit: cover; transition: transform .45s ease;
 }
 .gallery button:hover img { transform: scale(1.06); }
+.gallery-cap {
+  display: block; padding: 12px 15px;
+  font-size: 13px; font-weight: 600; color: #e2eaf3;
+  background: var(--navy);
+}
 .lightbox {
   position: fixed; inset: 0;
   background: rgba(9, 19, 34, .92);
@@ -1030,7 +1035,101 @@ button { cursor: pointer; }
   z-index: 100; display: grid; place-items: center; padding: 36px;
 }
 .lightbox[hidden] { display: none; }
-.lightbox img { max-height: 85vh; max-width: 90vw; border-radius: 8px; }
+.lightbox img { max-height: 82vh; max-width: 90vw; border-radius: 8px; }
+.lightbox-cap {
+  color: #e4ecf5; font-size: 14px; font-weight: 600;
+  margin-top: 12px; text-align: center; max-width: 680px;
+}
+
+/* Dynamic CMS Cards (Portfolio, Team, Partners, Certifications, Careers) */
+.cms-preview-bar {
+  background: #143f35; color: #ffffff;
+  font-size: 12.5px; font-weight: 600;
+  padding: 9px 16px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+.cms-preview-bar a, .cms-preview-bar button {
+  background: rgba(255, 255, 255, .14); color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px; padding: 4px 12px;
+  font-size: 12px; font-weight: 700;
+  transition: background .18s;
+}
+.cms-preview-bar a:hover, .cms-preview-bar button:hover {
+  background: var(--gold); color: var(--navy2); border-color: var(--gold);
+}
+
+.meta-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 0 0 10px; font-size: 12px; color: var(--muted); font-weight: 600;
+}
+.meta-chip {
+  background: var(--off); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 10px;
+}
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.team-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.team-photo { aspect-ratio: 4 / 4; overflow: hidden; background: var(--navy); }
+.team-photo img { width: 100%; height: 100%; object-fit: cover; }
+.team-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.team-body h3 { font-size: 18px; color: var(--navy); }
+.team-role { font-size: 12.5px; font-weight: 700; color: var(--gold-dark); margin: 4px 0 10px; }
+.team-body p { font-size: 13.5px; color: var(--muted); flex: 1; }
+.team-contact { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--navy); text-decoration: underline; }
+
+.partners-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.partner-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 10px; padding: 22px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  box-shadow: 0 6px 18px rgba(10, 22, 39, .04);
+}
+.partner-logo {
+  height: 60px; max-width: 150px; object-fit: contain;
+}
+.partner-card h3 { font-size: 16px; color: var(--navy); }
+.partner-card p { font-size: 13px; color: var(--muted); }
+
+.cert-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-top: 3px solid var(--gold); border-radius: 10px;
+  padding: 24px; display: flex; gap: 18px; align-items: flex-start;
+  box-shadow: 0 6px 18px rgba(10, 22, 39, .04);
+}
+.cert-badge {
+  width: 64px; height: 64px; border-radius: 8px; flex-shrink: 0;
+  object-fit: cover; background: var(--off); border: 1px solid var(--line);
+}
+.cert-code {
+  display: inline-block; font-family: var(--font-display);
+  font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold-dark); background: rgba(231, 168, 47, .14);
+  padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+}
+
+.careers-list { display: grid; gap: 16px; margin-bottom: 36px; }
+.career-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-left: 4px solid var(--gold); border-radius: 10px;
+  padding: 24px; display: flex; justify-content: space-between;
+  align-items: center; gap: 20px; flex-wrap: wrap;
+  box-shadow: 0 6px 18px rgba(10, 22, 39, .04);
+}
+.career-card h3 { font-size: 20px; color: var(--navy); margin-bottom: 6px; }
+.career-card p { font-size: 14px; color: var(--muted); max-width: 680px; }
+
+@media (max-width: 1050px) {
+  .team-grid, .partners-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .team-grid, .partners-grid { grid-template-columns: 1fr; }
+}
 .light-close {
   position: absolute; right: 24px; top: 18px;
   color: var(--white); background: rgba(255, 255, 255, .12);
