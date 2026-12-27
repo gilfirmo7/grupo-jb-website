@@ -1,22 +1,120 @@
 <!doctype html>
 <html lang="pt">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Grupo JB — Consultoria, serviços e fornecimento para petróleo e gás e agropecuária em Angola.">
-<meta name="theme-color" content="#132237">
-<title>Grupo JB — Tecnologia, Investimento e Conteúdo Local</title>
-<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="styles.css">
-<script defer src="data.js"></script><script defer src="app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Grupo JB — Consultoria, fiscalização, gestão de projectos e fornecimento para os sectores de petróleo e gás e agropecuária em Angola (Luanda e Lubango).">
+  <meta name="theme-color" content="#0f1e33">
+  <title>Grupo JB — Tecnologia, Investimento e Conteúdo Local</title>
+
+  <!-- Open Graph / Social Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Grupo JB — Soluções em Petróleo & Gás e Agropecuária em Angola">
+  <meta property="og:description" content="Consultoria, fiscalização, gestão de projectos e fornecimento de qualidade para entidades públicas e privadas em Angola.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta property="og:locale" content="pt_AO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Grupo JB — Tecnologia, Investimento e Conteúdo Local">
+  <meta name="twitter:description" content="Consultoria, serviços e fornecimento para petróleo e gás e agropecuária em Angola.">
+  <meta name="twitter:image" content="assets/hero.jpg">
+
+  <!-- Web Fonts: Plus Jakarta Sans (Display) + Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data (Organization) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Grupo J. Broders-Comércio Geral, Lda",
+    "alternateName": "Grupo JB",
+    "description": "Consultoria, serviços, gestão de projectos e fornecimento para os sectores de petróleo e gás e agropecuária em Angola.",
+    "email": "geral@grupojbrothers.com",
+    "telephone": "+244936958894",
+    "taxID": "5401139918",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Manuel Augusto dos Santos, n.º 34, Maculusso",
+      "postalCode": "1725",
+      "addressLocality": "Luanda",
+      "addressCountry": "AO"
+    }
+  }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="content-store.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Ir para o conteúdo</a>
-<header>
-<div class="topbar"><div class="wrap top-inner"><span id="top-location">Luanda · Lubango · Angola</span><div><a href="tel:+244936958894">+244 936 958 894</a><a href="mailto:geral@grupojbrothers.com">geral@grupojbrothers.com</a></div></div></div>
-<div class="nav-shell"><div class="wrap navigation"><a class="brand" href="#home" aria-label="Grupo JB"><img src="assets/logo.png" alt="Grupo JB"></a><button id="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button><nav id="nav" aria-label="Menu principal"></nav><div class="nav-actions"><select id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="fr">FR</option></select><a id="nav-quote" class="button small" href="#quote">Pedir orçamento ↗</a></div></div></div>
-</header>
-<main id="main" tabindex="-1"></main>
-<footer id="footer"></footer>
-<button id="back-top" aria-label="Voltar ao topo">↑</button>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem" hidden><button class="light-close" aria-label="Fechar">×</button><img alt="" src=""></div>
-<noscript>Active JavaScript para navegar no website. Contacto: geral@grupojbrothers.com · +244 936 958 894</noscript>
-</body></html>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="topbar">
+      <div class="wrap top-inner">
+        <span id="top-location" class="top-item">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Luanda · Lubango · Angola</span>
+        </span>
+        <div class="top-links">
+          <a class="top-item" href="tel:+244936958894">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L9 11a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg>
+            <span>+244 936 958 894</span>
+          </a>
+          <a class="top-item top-email" href="mailto:geral@grupojbrothers.com">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>geral@grupojbrothers.com</span>
+          </a>
+          <a class="top-item top-wa" href="https://wa.me/244936958894" target="_blank" rel="noopener" aria-label="WhatsApp Grupo JB">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-shell">
+      <div class="wrap navigation">
+        <a class="brand" href="#home" aria-label="Grupo JB — Início">
+          <img src="assets/logo.png" alt="Grupo JB" width="669" height="373">
+          <span class="brand-text">
+            <strong>GRUPO JB</strong>
+            <small>ANGOLA</small>
+          </span>
+        </a>
+
+        <nav id="nav" aria-label="Menu principal"></nav>
+
+        <div class="nav-actions">
+          <select id="lang" aria-label="Idioma">
+            <option value="pt">PT</option>
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+          </select>
+          <a id="nav-quote" class="button small" href="#quote">Pedir orçamento ↗</a>
+        </div>
+
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+  <footer id="footer"></footer>
+
+  <button id="back-top" type="button" aria-label="Voltar ao topo">↑</button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização de imagem" hidden>
+    <button class="light-close" type="button" aria-label="Fechar">×</button>
+    <img alt="" src="">
+  </div>
+
+  <noscript>Active JavaScript para navegar no website. Contacto: geral@grupojbrothers.com · +244 936 958 894</noscript>
+</body>
+</html>
